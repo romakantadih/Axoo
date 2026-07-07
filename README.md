@@ -1,1 +1,1 @@
-a very cute birthday present your friend!
+a very cute birthday present for your friend!
