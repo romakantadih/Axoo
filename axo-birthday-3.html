@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Axo ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold-light:#e8d08a;--gold-dark:#8a6820;
+  --cream:#faf6ee;--deep:#0e0c0a;--muted:#9a8a6e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--cream);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:1.5rem;padding:0.9rem 2rem;background:rgba(14,12,10,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,0.12);flex-wrap:wrap}
+#nav a{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+#nav a:hover{color:var(--gold)}
+#music-toggle{font-family:'Cinzel',serif;font-size:0.85rem;color:var(--muted);background:transparent;border:1px solid rgba(201,168,76,0.25);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color 0.2s,border-color 0.2s,transform 0.2s;flex-shrink:0}
+#music-toggle:hover{color:var(--gold);border-color:var(--gold)}
+#music-toggle.playing{color:var(--gold);border-color:var(--gold);animation:musicPulse 2s infinite}
+@keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.3)}50%{box-shadow:0 0 0 5px rgba(201,168,76,0.08)}}
+
+/* STARS */
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.star-dot{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold-light);opacity:0;animation:twinkle var(--d,4s) var(--delay,0s) infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op,0.6)}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center;padding:6rem 2rem 4rem;background:radial-gradient(ellipse at 50% 60%,#1e180e 0%,var(--deep) 70%);overflow:hidden}
+.divider{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.4rem auto;position:relative}
+.divider::before{content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:0.6rem;background:var(--deep);padding:0 5px}
+.pre-title{font-family:'Lato',sans-serif;font-weight:300;letter-spacing:0.35em;font-size:0.68rem;color:var(--gold);text-transform:uppercase;opacity:0;animation:fadeUp 1s 0.3s forwards}
+.main-title{font-family:'Cinzel',serif;font-size:clamp(3.5rem,12vw,8rem);font-weight:600;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;opacity:0;animation:fadeUp 1s 0.6s forwards}
+.sub-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,3.5vw,2rem);color:var(--cream);opacity:0;animation:fadeUp 1s 0.9s forwards}
+.hero-quote{margin-top:2rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);max-width:460px;line-height:1.8;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.scroll-cta{margin-top:3rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:fadeUp 1s 1.6s forwards}
+.scroll-cta span{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:spulse 2s infinite}
+@keyframes spulse{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.section{max-width:860px;margin:0 auto;padding:5rem 1.5rem}
+.section-label{font-family:'Lato',sans-serif;letter-spacing:0.35em;font-size:0.62rem;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:0.4rem}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3.5vw,2.4rem);text-align:center;color:var(--cream)}
+.section-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);text-align:center;line-height:1.8;margin:1rem auto 0;max-width:520px}
+.alt-bg{background:linear-gradient(180deg,var(--deep) 0%,#130f08 100%);border-top:1px solid rgba(201,168,76,0.08);border-bottom:1px solid rgba(201,168,76,0.08)}
+
+/* JOKES */
+.jokes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem}
+.joke-card{border:1px solid rgba(201,168,76,0.15);padding:1.6rem;border-radius:3px;background:rgba(201,168,76,0.02);cursor:pointer;transition:border-color 0.2s,background 0.2s;user-select:none}
+.joke-card:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.05)}
+.joke-setup{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--cream);line-height:1.7;margin-bottom:0.8rem}
+.joke-punchline{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.08em;color:var(--gold);max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.4s;opacity:0}
+.joke-card.revealed .joke-punchline{max-height:100px;opacity:1}
+.joke-hint{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-top:1rem;transition:opacity 0.3s}
+.joke-card.revealed .joke-hint{opacity:0}
+
+/* CLICKER */
+.clicker-wrap{display:flex;flex-direction:column;align-items:center;gap:1.8rem;margin-top:2.5rem}
+.score-num{font-family:'Cinzel',serif;font-size:clamp(3rem,8vw,5rem);background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;transition:transform 0.1s;text-align:center}
+.score-label{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem;text-align:center}
+.clicker-btn{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 38% 32%,#2e2410,#0e0c0a);box-shadow:0 0 35px rgba(201,168,76,0.12),inset 0 1px 0 rgba(232,208,138,0.15);cursor:pointer;font-size:2.8rem;transition:transform 0.08s;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+.clicker-btn:active{transform:scale(0.9)}
+.click-msg{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light);font-size:1rem;min-height:1.4rem;opacity:0;transition:opacity 0.3s;text-align:center}
+.click-msg.show{opacity:1}
+.clicker-milestone{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.12em;color:var(--muted);text-align:center;min-height:1.2rem}
+.float-text{position:fixed;pointer-events:none;font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1rem;font-style:italic;animation:floatUp 1.2s ease-out forwards;z-index:9999;transform:translateX(-50%)}
+@keyframes floatUp{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-70px)}}
+
+/* GAME SHARED */
+.game-wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem;margin-top:2.5rem}
+.game-btn{padding:0.75rem 2.2rem;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,color 0.2s;border-radius:2px}
+.game-btn:hover:not([disabled]){background:var(--gold);color:var(--deep)}
+.game-btn[disabled]{opacity:0.4;cursor:not-allowed}
+.game-hud{display:flex;gap:2rem;font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.1em;color:var(--muted);flex-wrap:wrap;justify-content:center}
+.game-hud span{color:var(--gold-light)}
+.game-hint{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);text-align:center}
+canvas{border:1px solid rgba(201,168,76,0.18);border-radius:3px;display:block;max-width:100%;background:#080705}
+
+/* MEMORY */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;width:100%;max-width:400px}
+.mem-card{aspect-ratio:1;border:1px solid rgba(201,168,76,0.18);border-radius:3px;background:#0e0c0a;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent;position:relative;perspective:600px;transition:border-color 0.2s}
+.mem-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.35s ease;display:flex;align-items:center;justify-content:center}
+.mem-card.flipped .mem-card-inner,.mem-card.matched .mem-card-inner{transform:rotateY(180deg)}
+.mem-front,.mem-back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px}
+.mem-front{background:#0e0c0a;font-size:1.4rem;color:rgba(201,168,76,0.28)}
+.mem-back{background:rgba(201,168,76,0.07);font-size:1.7rem;transform:rotateY(180deg)}
+.mem-card.flipped{border-color:var(--gold)}
+.mem-card.matched{border-color:rgba(201,168,76,0.45);cursor:default;opacity:0.65}
+.mem-status{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light);font-size:0.95rem;text-align:center;min-height:1.4rem}
+
+/* SCRAMBLE */
+.scramble-word{font-family:'Cinzel',serif;font-size:clamp(1.8rem,6vw,3rem);letter-spacing:0.3em;color:var(--gold-light);text-align:center;text-transform:uppercase;min-height:3.5rem;display:flex;align-items:center;justify-content:center}
+.scramble-input{width:100%;max-width:400px;padding:0.85rem 1rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.22);color:var(--cream);font-family:'Cinzel',serif;font-size:0.95rem;letter-spacing:0.2em;text-transform:uppercase;text-align:center;outline:none;border-radius:2px;transition:border-color 0.2s}
+.scramble-input:focus{border-color:var(--gold)}
+.scramble-input:disabled{opacity:0.4}
+.scramble-hint-text{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:0.9rem;text-align:center;min-height:1.3rem}
+.scramble-fb{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.12em;text-align:center;min-height:1.2rem}
+.scramble-fb.ok{color:#7ecba1}.scramble-fb.no{color:#c97a7a}
+
+/* BALLOON */
+#balloon-canvas{cursor:crosshair}
+
+/* FOOTER */
+#footer{border-top:1px solid rgba(201,168,76,0.1);padding:4rem 2rem;text-align:center}
+.footer-name{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);margin-bottom:0.5rem}
+.footer-note{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:0.95rem;line-height:1.8}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero">Home</a>
+  <a href="#jokes-section">Jokes</a>
+  <a href="#clicker-section">Wishes</a>
+  <a href="#starcatcher-section">Stars</a>
+  <a href="#memory-section">Memory</a>
+  <a href="#scramble-section">Words</a>
+  <a href="#balloon-section">Balloons</a>
+  <button id="music-toggle" aria-label="Toggle music" title="Toggle background music">♪</button>
+</nav>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="eine-kleine-nachtmusik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="stars" id="stars"></div>
+  <p class="pre-title">A celebration for</p>
+  <div class="divider" style="opacity:0;animation:fadeUp 1s 0.45s forwards"></div>
+  <h1 class="main-title">Axo</h1>
+  <p class="sub-title">Happy Birthday</p>
+  <p class="hero-quote">Another year older. Statistically, you're closer to death than ever — yet here you are, thriving. Impressive, honestly.</p>
+  <div class="scroll-cta"><span>Scroll to celebrate</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- JOKES -->
+<section id="jokes-section" class="alt-bg">
+  <div class="section">
+    <p class="section-label">Birthday Roast</p>
+    <h2 class="section-title">A Few Words for Axo</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Tap each card to reveal the punchline. Or don't. The jokes age like fine wine — unlike you.</p>
+    <div class="jokes-grid" id="jokes-grid"></div>
+  </div>
+</section>
+
+<!-- CLICKER -->
+<section id="clicker-section">
+  <div class="section">
+    <p class="section-label">Mini Game I</p>
+    <h2 class="section-title">Send Your Wishes</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Click the cake. It won't bring back your youth, but it's something.</p>
+    <div class="clicker-wrap">
+      <div>
+        <div class="score-num" id="click-score">0</div>
+        <div class="score-label">Wishes Sent</div>
+      </div>
+      <button class="clicker-btn" id="clicker-btn">🎂</button>
+      <div class="click-msg" id="click-msg"></div>
+      <div class="clicker-milestone" id="clicker-milestone">Click to begin</div>
+    </div>
+  </div>
+</section>
+
+<!-- STAR CATCHER -->
+<section id="starcatcher-section" class="alt-bg">
+  <div class="section">
+    <p class="section-label">Mini Game II</p>
+    <h2 class="section-title">Catch the Stars</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Stars fall. You catch them. Life is briefly simple.</p>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <div>Score: <span id="sc-score">0</span></div>
+        <div>Lives: <span id="sc-lives">❤❤❤</span></div>
+        <div>Best: <span id="sc-best">0</span></div>
+      </div>
+      <canvas id="sc-canvas" width="580" height="320"></canvas>
+      <button class="game-btn" id="sc-btn">Begin</button>
+      <p class="game-hint">Move mouse or finger to catch stars</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORY -->
+<section id="memory-section">
+  <div class="section">
+    <p class="section-label">Mini Game III</p>
+    <h2 class="section-title">Memory Match</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Match the pairs. Memory is the first thing to go — good luck.</p>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <div>Moves: <span id="mem-moves">0</span></div>
+        <div>Pairs: <span id="mem-pairs">0</span> / 8</div>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div class="mem-status" id="mem-status"></div>
+      <button class="game-btn" id="mem-btn">Shuffle &amp; Start</button>
+    </div>
+  </div>
+</section>
+
+<!-- WORD SCRAMBLE -->
+<section id="scramble-section" class="alt-bg">
+  <div class="section">
+    <p class="section-label">Mini Game IV</p>
+    <h2 class="section-title">Word Scramble</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Unscramble the word before the timer runs out. Mildly existential.</p>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <div>Score: <span id="ws-score">0</span></div>
+        <div>Word: <span id="ws-num">—</span> / 8</div>
+        <div>Time: <span id="ws-time">—</span>s</div>
+      </div>
+      <div class="scramble-word" id="ws-scrambled">Press Start</div>
+      <input class="scramble-input" id="ws-input" placeholder="TYPE HERE" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" disabled>
+      <div class="scramble-hint-text" id="ws-hint"></div>
+      <div class="scramble-fb" id="ws-fb"></div>
+      <button class="game-btn" id="ws-btn">Start Game</button>
+    </div>
+  </div>
+</section>
+
+<!-- BALLOON POP -->
+<section id="balloon-section">
+  <div class="section">
+    <p class="section-label">Mini Game V</p>
+    <h2 class="section-title">Pop the Balloons</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Pop the gold ones. Avoid the dark ones. Much like life's decisions.</p>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <div>Score: <span id="bp-score">0</span></div>
+        <div>Lives: <span id="bp-lives">❤❤❤❤❤</span></div>
+        <div>Best: <span id="bp-best">0</span></div>
+      </div>
+      <canvas id="balloon-canvas" width="580" height="340"></canvas>
+      <button class="game-btn" id="bp-btn">Begin</button>
+      <p class="game-hint">Click/tap gold balloons · avoid dark ones</p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-name">Axo ✦</div>
+  <div class="divider"></div>
+  <p class="footer-note">Congratulations on surviving another year.<br>May the next one be slightly less chaotic.</p>
+</footer>
+
+<script>
+// ==============================
+// UTILITIES
+// ==============================
+function $(id){ return document.getElementById(id); }
+
+function resizeCanvas(canvas) {
+  var wrap = canvas.parentElement;
+  var maxW = Math.min(canvas.width, wrap.clientWidth - 16);
+  canvas.style.width = maxW + 'px';
+  canvas.style.height = (maxW * canvas.height / canvas.width) + 'px';
+}
+
+// ==============================
+// STARS BACKGROUND
+// ==============================
+(function(){
+  var container = $('stars');
+  for(var i = 0; i < 70; i++){
+    var s = document.createElement('div');
+    s.className = 'star-dot';
+    s.style.left = (Math.random()*100) + '%';
+    s.style.top = (Math.random()*100) + '%';
+    s.style.setProperty('--d', (3+Math.random()*5)+'s');
+    s.style.setProperty('--delay', (Math.random()*6)+'s');
+    s.style.setProperty('--op', (0.3+Math.random()*0.7).toFixed(2));
+    container.appendChild(s);
+  }
+})();
+
+// ==============================
+// JOKES
+// ==============================
+(function(){
+  var jokes = [
+    { setup: "They say with age comes wisdom.", punchline: "So you must be absolutely overflowing with it by now." },
+    { setup: "Birthdays are like fine wine.", punchline: "After a certain point, they just give you a headache." },
+    { setup: "You don't look a day over…", punchline: "…whatever age it is where people stop caring." },
+    { setup: "Growing old is mandatory.", punchline: "Growing up, apparently, is entirely optional. Axo has embraced this fully." },
+    { setup: "Age is just a number.", punchline: "So is your cholesterol. Both are rising." },
+    { setup: "You're not old.", punchline: "You're a classic. Like a car that needs constant maintenance." },
+    { setup: "Life is short.", punchline: "Enjoy it while you still remember where you put it." },
+    { setup: "At your age it's fine to slow down.", punchline: "The doctor said so, and honestly, everyone else is relieved." },
+  ];
+  var grid = $('jokes-grid');
+  jokes.forEach(function(j){
+    var card = document.createElement('div');
+    card.className = 'joke-card';
+    card.innerHTML = '<div class="joke-setup">'+j.setup+'</div>'
+      +'<div class="joke-punchline">'+j.punchline+'</div>'
+      +'<div class="joke-hint">tap to reveal</div>';
+    card.addEventListener('click', function(){ card.classList.toggle('revealed'); });
+    grid.appendChild(card);
+  });
+})();
+
+// ==============================
+// CLICKER
+// ==============================
+(function(){
+  var count = 0;
+  var scoreEl = $('click-score');
+  var msgEl = $('click-msg');
+  var milestoneEl = $('clicker-milestone');
+  var btn = $('clicker-btn');
+  var msgs = [
+    "A wish dissolves into the ether…",
+    "Another year, another candle to ignore.",
+    "Somewhere, the universe shrugs approvingly.",
+    "The cake is a lie. The wish is real.",
+    "A small joy in an indifferent cosmos.",
+    "Axo appreciates this. Probably.",
+    "You're really doing this. Respect.",
+    "Meaningful. Probably."
+  ];
+  var milestones = { 10:"✦ 10 wishes — decent start", 25:"✦ 25 — the universe noticed", 50:"✦ 50 — impressive dedication", 100:"✦ 100 — Axo is truly loved 🎉", 250:"✦ 250 — you have too much free time" };
+  var msgTimer;
+  btn.addEventListener('click', function(e){
+    count++;
+    scoreEl.textContent = count;
+    scoreEl.style.transform = 'scale(1.2)';
+    setTimeout(function(){ scoreEl.style.transform = ''; }, 100);
+    var ft = document.createElement('div');
+    ft.className = 'float-text';
+    ft.textContent = '+1 ✨';
+    ft.style.left = e.clientX + 'px';
+    ft.style.top = (e.clientY - 20) + 'px';
+    document.body.appendChild(ft);
+    setTimeout(function(){ ft.remove(); }, 1200);
+    msgEl.textContent = msgs[Math.floor(Math.random()*msgs.length)];
+    msgEl.classList.add('show');
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(function(){ msgEl.classList.remove('show'); }, 2000);
+    if(milestones[count]) milestoneEl.textContent = milestones[count];
+  });
+})();
+
+// ==============================
+// STAR CATCHER
+// ==============================
+(function(){
+  var canvas = $('sc-canvas');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  resizeCanvas(canvas);
+  window.addEventListener('resize', function(){ resizeCanvas(canvas); });
+
+  var scoreEl = $('sc-score'), livesEl = $('sc-lives'), bestEl = $('sc-best');
+  var startBtn = $('sc-btn');
+  var state = 'idle';
+  var score = 0, lives = 3, best = 0;
+  var stars = [], particles = [];
+  var catcherX = W / 2;
+  var raf = null, frame = 0;
+  var CW = 80, CH = 12, CY = H - 30;
+
+  function getX(clientX){
+    var r = canvas.getBoundingClientRect();
+    return (clientX - r.left) / r.width * W;
+  }
+  canvas.addEventListener('mousemove', function(e){
+    if(state === 'playing') catcherX = Math.max(CW/2, Math.min(W-CW/2, getX(e.clientX)));
+  });
+  canvas.addEventListener('touchmove', function(e){
+    e.preventDefault();
+    if(state === 'playing') catcherX = Math.max(CW/2, Math.min(W-CW/2, getX(e.touches[0].clientX)));
+  }, { passive: false });
+
+  function updateHUD(){
+    scoreEl.textContent = score;
+    livesEl.textContent = '❤'.repeat(lives) + '♡'.repeat(Math.max(0, 3-lives));
+    bestEl.textContent = best;
+  }
+
+  function spawnStar(){
+    var syms = ['✦','★','✧','✩','⭐'];
+    stars.push({
+      x: 30 + Math.random()*(W-60),
+      y: -20,
+      speed: 1.6 + Math.random()*2.2 + score*0.018,
+      sym: syms[Math.floor(Math.random()*syms.length)],
+      size: 14 + Math.random()*10,
+      hue: 40 + Math.random()*20,
+      wobble: Math.random()*Math.PI*2
+    });
+  }
+
+  function burst(x, y, hue){
+    for(var i = 0; i < 8; i++){
+      var a = Math.PI*2/8*i;
+      particles.push({ x:x, y:y, vx:Math.cos(a)*(1.5+Math.random()*2.5), vy:Math.sin(a)*(1.5+Math.random()*2.5), life:1, hue:hue });
+    }
+  }
+
+  function drawIdle(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#080705';
+    ctx.fillRect(0,0,W,H);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(201,168,76,0.35)';
+    ctx.font = "15px 'Cinzel',serif";
+    ctx.fillText('Press Begin to play', W/2, H/2);
+    ctx.textAlign = 'left';
+  }
+
+  function loop(){
+    frame++;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#080705';
+    ctx.fillRect(0,0,W,H);
+
+    // spawn
+    var rate = Math.max(28 - Math.floor(score/4), 10);
+    if(frame % rate === 0) spawnStar();
+
+    // stars
+    for(var i = stars.length-1; i >= 0; i--){
+      var s = stars[i];
+      s.y += s.speed;
+      s.wobble += 0.03;
+      s.x += Math.sin(s.wobble) * 0.5;
+      ctx.save();
+      ctx.font = s.size + 'px serif';
+      ctx.fillStyle = 'hsl('+s.hue+',80%,70%)';
+      ctx.shadowColor = 'hsl('+s.hue+',80%,70%)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(s.sym, s.x, s.y);
+      ctx.restore();
+      // catch check
+      if(s.y > CY - 12 && s.y < CY + CH + 12 && s.x > catcherX - CW/2 - 12 && s.x < catcherX + CW/2 + 12){
+        burst(s.x, s.y, s.hue);
+        stars.splice(i,1);
+        score++; if(score > best) best = score;
+        updateHUD(); continue;
+      }
+      if(s.y > H + 25){ stars.splice(i,1); lives--; updateHUD(); if(lives <= 0){ endGame(); return; } }
+    }
+
+    // particles
+    for(var i = particles.length-1; i >= 0; i--){
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.life -= 0.04;
+      if(p.life <= 0){ particles.splice(i,1); continue; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3*p.life, 0, Math.PI*2);
+      ctx.fillStyle = 'hsl('+p.hue+',80%,70%)'; ctx.globalAlpha = p.life; ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    // catcher
+    var g = ctx.createLinearGradient(catcherX-CW/2, 0, catcherX+CW/2, 0);
+    g.addColorStop(0,'rgba(201,168,76,0.05)'); g.addColorStop(0.5,'rgba(201,168,76,0.9)'); g.addColorStop(1,'rgba(201,168,76,0.05)');
+    ctx.fillStyle = g; ctx.shadowColor='#c9a84c'; ctx.shadowBlur=12;
+    ctx.beginPath(); ctx.roundRect(catcherX-CW/2, CY, CW, CH, 5); ctx.fill(); ctx.shadowBlur=0;
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  function endGame(){
+    state = 'dead';
+    if(raf) cancelAnimationFrame(raf);
+    ctx.fillStyle = 'rgba(8,7,5,0.8)'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#e8d08a'; ctx.font = "24px 'Cinzel',serif"; ctx.fillText('Done.', W/2, H/2-36);
+    ctx.fillStyle = '#9a8a6e'; ctx.font = "16px 'Cormorant Garamond',serif"; ctx.fillText(score+' stars caught for Axo', W/2, H/2+2);
+    if(score === best && score > 0){ ctx.fillStyle='#c9a84c'; ctx.font="12px 'Cinzel',serif"; ctx.fillText('✦ New Best ✦', W/2, H/2+34); }
+    ctx.textAlign = 'left';
+    startBtn.textContent = 'Play Again'; startBtn.disabled = false;
+  }
+
+  function startGame(){
+    score=0; lives=3; stars=[]; particles=[]; frame=0;
+    state='playing'; startBtn.textContent='Playing…'; startBtn.disabled=true;
+    updateHUD();
+    if(raf) cancelAnimationFrame(raf);
+    loop();
+  }
+
+  startBtn.addEventListener('click', function(){ if(state !== 'playing') startGame(); });
+  drawIdle();
+})();
+
+// ==============================
+// MEMORY MATCH
+// ==============================
+(function(){
+  var emojis = ['🎂','🎉','✨','🥂','🎁','🌟','🍾','🎈'];
+  var cards = [], flipped = [], matched = 0, moves = 0, locked = false;
+  var grid = $('memory-grid');
+  var movesEl = $('mem-moves'), pairsEl = $('mem-pairs'), statusEl = $('mem-status');
+  var startBtn = $('mem-btn');
+
+  function shuffle(arr){ return arr.slice().sort(function(){ return Math.random()-0.5; }); }
+
+  function build(){
+    grid.innerHTML = ''; cards = []; flipped = []; matched = 0; moves = 0; locked = false;
+    movesEl.textContent = '0'; pairsEl.textContent = '0'; statusEl.textContent = '';
+    var deck = shuffle(emojis.concat(emojis));
+    deck.forEach(function(em){
+      var card = document.createElement('div');
+      card.className = 'mem-card';
+      card.dataset.em = em;
+      card.innerHTML = '<div class="mem-card-inner"><div class="mem-front">✦</div><div class="mem-back">'+em+'</div></div>';
+      card.addEventListener('click', function(){ flip(card); });
+      grid.appendChild(card);
+      cards.push(card);
+    });
+  }
+
+  function flip(card){
+    if(locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+    flipped.push(card);
+    if(flipped.length === 2){
+      locked = true; moves++; movesEl.textContent = moves;
+      if(flipped[0].dataset.em === flipped[1].dataset.em){
+        flipped[0].classList.add('matched'); flipped[1].classList.add('matched');
+        matched++; pairsEl.textContent = matched; flipped = []; locked = false;
+        if(matched === 8) statusEl.textContent = moves <= 12 ? 'Flawless. '+moves+' moves. Axo is impressed.' : 'Done in '+moves+' moves. The mind endures.';
+      } else {
+        setTimeout(function(){
+          flipped.forEach(function(c){ c.classList.remove('flipped'); });
+          flipped = []; locked = false;
+        }, 900);
+      }
+    }
+  }
+
+  startBtn.addEventListener('click', build);
+  build();
+})();
+
+// ==============================
+// WORD SCRAMBLE
+// ==============================
+(function(){
+  var words = [
+    { word:'BIRTHDAY', hint:'The whole point of today' },
+    { word:'CELEBRATE', hint:'What we are doing, allegedly' },
+    { word:'CANDLES', hint:'Fire hazard on your cake' },
+    { word:'VINTAGE', hint:'A polite word for old' },
+    { word:'MEMORIES', hint:'Fading, but fondly' },
+    { word:'CHAMPAGNE', hint:'Fizzy optimism in a bottle' },
+    { word:'WISDOM', hint:'You supposedly have more of this now' },
+    { word:'SURVIVE', hint:'Another year, technically accomplished' },
+  ];
+
+  function scramble(w){
+    var a = w.split('');
+    for(var i = a.length-1; i > 0; i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    var result = a.join('');
+    return result === w ? scramble(w) : result;
+  }
+
+  var idx = 0, wsScore = 0, timeLeft = 0, timer = null, active = false;
+  var scrambledEl = $('ws-scrambled'), inputEl = $('ws-input');
+  var hintEl = $('ws-hint'), fbEl = $('ws-fb');
+  var scoreEl = $('ws-score'), numEl = $('ws-num'), timeEl = $('ws-time');
+  var startBtn = $('ws-btn');
+
+  function showWord(){
+    if(idx >= words.length){ endGame(); return; }
+    var w = words[idx];
+    scrambledEl.textContent = scramble(w.word);
+    hintEl.textContent = 'Hint: ' + w.hint;
+    fbEl.textContent = ''; fbEl.className = 'scramble-fb';
+    inputEl.value = '';
+    timeLeft = 30; timeEl.textContent = 30;
+    clearInterval(timer);
+    timer = setInterval(function(){
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if(timeLeft <= 0){
+        clearInterval(timer);
+        fbEl.textContent = 'Time\'s up! It was: ' + words[idx].word;
+        fbEl.className = 'scramble-fb no';
+        idx++;
+        numEl.textContent = Math.min(idx+1, words.length);
+        setTimeout(showWord, 1500);
+      }
+    }, 1000);
+  }
+
+  function endGame(){
+    active = false; clearInterval(timer);
+    inputEl.disabled = true;
+    scrambledEl.textContent = '——';
+    hintEl.textContent = '';
+    fbEl.textContent = 'Final score: ' + wsScore + ' / ' + words.length;
+    fbEl.className = 'scramble-fb ok';
+    timeEl.textContent = '—';
+    startBtn.disabled = false;
+    startBtn.textContent = 'Play Again';
+  }
+
+  startBtn.addEventListener('click', function(){
+    idx = 0; wsScore = 0; active = true;
+    scoreEl.textContent = '0'; numEl.textContent = '1';
+    inputEl.disabled = false; inputEl.value = ''; inputEl.focus();
+    startBtn.disabled = true; startBtn.textContent = 'Playing…';
+    showWord();
+  });
+
+  inputEl.addEventListener('input', function(){
+    if(!active) return;
+    var val = inputEl.value.trim().toUpperCase();
+    if(val === words[idx].word){
+      clearInterval(timer);
+      wsScore++; scoreEl.textContent = wsScore;
+      fbEl.textContent = '✦ Correct!'; fbEl.className = 'scramble-fb ok';
+      idx++;
+      numEl.textContent = Math.min(idx+1, words.length);
+      setTimeout(showWord, 900);
+    }
+  });
+})();
+
+// ==============================
+// BALLOON POP
+// ==============================
+(function(){
+  var canvas = $('balloon-canvas');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  resizeCanvas(canvas);
+  window.addEventListener('resize', function(){ resizeCanvas(canvas); });
+
+  var scoreEl = $('bp-score'), livesEl = $('bp-lives'), bestEl = $('bp-best');
+  var startBtn = $('bp-btn');
+  var state = 'idle';
+  var score = 0, lives = 5, best = 0;
+  var balloons = [], particles = [];
+  var raf = null, frame = 0;
+
+  function getPos(e){
+    var r = canvas.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x:(cx-r.left)/r.width*W, y:(cy-r.top)/r.height*H };
+  }
+
+  function updateHUD(){
+    scoreEl.textContent = score;
+    livesEl.textContent = '❤'.repeat(lives) + '♡'.repeat(Math.max(0,5-lives));
+    bestEl.textContent = best;
+  }
+
+  function spawnBalloon(){
+    var good = Math.random() > 0.3;
+    balloons.push({
+      x: 35 + Math.random()*(W-70),
+      y: H + 50,
+      r: 22 + Math.random()*14,
+      speed: 0.9 + Math.random()*1.4 + score*0.012,
+      good: good,
+      hue: good ? (40+Math.random()*25) : (0),
+      sat: good ? 75 : 10,
+      lit: good ? 60 : 18,
+      wobble: Math.random()*Math.PI*2,
+      alive: true
+    });
+  }
+
+  function burst(b){
+    for(var i=0;i<10;i++){
+      var a=Math.PI*2/10*i;
+      particles.push({ x:b.x, y:b.y, vx:Math.cos(a)*(2+Math.random()*3), vy:Math.sin(a)*(2+Math.random()*3), life:1, hue:b.hue, sat:b.sat, lit:b.lit+20, r:4+Math.random()*3 });
+    }
+  }
+
+  function handleClick(e){
+    if(state !== 'playing') return;
+    e.preventDefault();
+    var pos = getPos(e);
+    for(var i=balloons.length-1;i>=0;i--){
+      var b=balloons[i];
+      if(!b.alive) continue;
+      var dx=pos.x-b.x, dy=pos.y-b.y;
+      if(dx*dx+dy*dy < (b.r+4)*(b.r+4)){
+        b.alive = false; burst(b);
+        if(b.good){ score++; if(score>best) best=score; }
+        else { lives--; if(lives<=0){ updateHUD(); endGame(); return; } }
+        updateHUD(); break;
+      }
+    }
+  }
+
+  canvas.addEventListener('click', handleClick);
+  canvas.addEventListener('touchstart', handleClick, { passive:false });
+
+  function drawBalloon(b){
+    ctx.save();
+    var grd = ctx.createRadialGradient(b.x-b.r*0.28, b.y-b.r*0.28, b.r*0.08, b.x, b.y, b.r);
+    var baseCol = 'hsl('+b.hue+','+b.sat+'%,'+b.lit+'%)';
+    var lightCol = 'hsl('+b.hue+','+b.sat+'%,'+(b.lit+22)+'%)';
+    grd.addColorStop(0, lightCol); grd.addColorStop(1, baseCol);
+    ctx.beginPath(); ctx.ellipse(b.x, b.y, b.r*0.82, b.r, 0, 0, Math.PI*2);
+    ctx.fillStyle = grd;
+    if(b.good){ ctx.shadowColor = baseCol; ctx.shadowBlur = 14; }
+    ctx.fill(); ctx.shadowBlur = 0;
+    // knot
+    ctx.beginPath(); ctx.arc(b.x, b.y+b.r, 3, 0, Math.PI*2); ctx.fillStyle = baseCol; ctx.fill();
+    // string
+    ctx.beginPath(); ctx.moveTo(b.x, b.y+b.r+3); ctx.lineTo(b.x+Math.sin(b.wobble*1.5)*8, b.y+b.r+28);
+    ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawIdle(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#080705'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center'; ctx.fillStyle='rgba(201,168,76,0.32)'; ctx.font="15px 'Cinzel',serif";
+    ctx.fillText('Press Begin to play', W/2, H/2); ctx.textAlign='left';
+  }
+
+  function loop(){
+    frame++;
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#080705'; ctx.fillRect(0,0,W,H);
+
+    var rate = Math.max(55-Math.floor(score/2), 18);
+    if(frame % rate === 0) spawnBalloon();
+
+    for(var i=balloons.length-1;i>=0;i--){
+      var b=balloons[i];
+      if(!b.alive){ balloons.splice(i,1); continue; }
+      b.y -= b.speed; b.wobble += 0.028; b.x += Math.sin(b.wobble)*0.5;
+      if(b.y < -b.r-25){
+        if(b.good){ lives--; updateHUD(); if(lives<=0){ endGame(); return; } }
+        balloons.splice(i,1); continue;
+      }
+      drawBalloon(b);
+    }
+
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; p.life-=0.032;
+      if(p.life<=0){ particles.splice(i,1); continue; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+      ctx.fillStyle='hsl('+p.hue+','+p.sat+'%,'+p.lit+'%)';
+      ctx.globalAlpha=p.life; ctx.fill(); ctx.globalAlpha=1;
+    }
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  function endGame(){
+    state='dead'; if(raf) cancelAnimationFrame(raf);
+    ctx.fillStyle='rgba(8,7,5,0.82)'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';
+    ctx.fillStyle='#e8d08a'; ctx.font="24px 'Cinzel',serif"; ctx.fillText('Popped.', W/2, H/2-36);
+    ctx.fillStyle='#9a8a6e'; ctx.font="16px 'Cormorant Garamond',serif"; ctx.fillText('Score: '+score+' for Axo', W/2, H/2+2);
+    if(score===best&&score>0){ ctx.fillStyle='#c9a84c'; ctx.font="12px 'Cinzel',serif"; ctx.fillText('✦ New Best ✦', W/2, H/2+34); }
+    ctx.textAlign='left';
+    startBtn.textContent='Play Again'; startBtn.disabled=false;
+  }
+
+  function startGame(){
+    score=0; lives=5; balloons=[]; particles=[]; frame=0;
+    state='playing'; startBtn.textContent='Playing…'; startBtn.disabled=true;
+    updateHUD(); if(raf) cancelAnimationFrame(raf); loop();
+  }
+
+  startBtn.addEventListener('click', function(){ if(state!=='playing') startGame(); });
+  drawIdle();
+})();
+
+// ==============================
+// BACKGROUND MUSIC
+// ==============================
+(function(){
+  var audio = $('bg-music');
+  var btn = $('music-toggle');
+  audio.volume = 0.4;
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        btn.classList.add('playing');
+        btn.textContent = '❙❙';
+      }).catch(function(){
+        // playback blocked
+      });
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      btn.textContent = '♪';
+    }
+  });
+})();
+</script>
+</body>
+</html>
