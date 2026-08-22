@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>happy 16th, ghofrane (unfortunately)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0d;
+    --panel:#150f1a;
+    --panel2:#1d1522;
+    --gold:#d4af37;
+    --gold-bright:#f4d160;
+    --rage:#c81e3a;
+    --rage-bright:#ff3355;
+    --text:#f0e6d2;
+    --text-dim:#a89a8a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .display{font-family:'Cinzel', serif;}
+
+  /* ambient background texture */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(212,175,55,0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(200,30,58,0.06), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* RAGE METER — signature element, fixed corner */
+  #rage-wrap{
+    position:fixed;
+    top:16px; right:16px;
+    z-index:1000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-family:'Space Grotesk';
+  }
+  #rage-dial{
+    width:64px; height:64px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    background:radial-gradient(circle at 50% 50%, var(--panel2), var(--bg));
+    position:relative;
+    box-shadow:0 0 12px rgba(212,175,55,0.35), inset 0 0 10px rgba(0,0,0,0.6);
+    transition:border-color .4s, box-shadow .4s;
+  }
+  #rage-fill{
+    position:absolute; left:0; bottom:0; width:100%;
+    height:0%;
+    background:linear-gradient(180deg, var(--rage-bright), var(--rage));
+    border-radius:0 0 32px 32px;
+    transition:height .6s cubic-bezier(.4,1.4,.6,1);
+    opacity:0.85;
+  }
+  #rage-pct{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700;
+    text-shadow:0 1px 3px #000;
+    z-index:2;
+  }
+  #rage-label{
+    font-size:9px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  #rage-wrap.critical #rage-dial{
+    border-color:var(--rage-bright);
+    box-shadow:0 0 20px rgba(255,51,85,0.6);
+    animation:dial-shake .3s infinite;
+  }
+  @keyframes dial-shake{
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-3deg);}
+    75%{transform:rotate(3deg);}
+  }
+
+  section{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:60px 24px;
+    position:relative;
+    z-index:1;
+    text-align:center;
+  }
+
+  /* HERO */
+  #hero h1{
+    font-size:clamp(2.2rem, 9vw, 4.5rem);
+    margin:0 0 8px;
+    color:var(--gold-bright);
+    letter-spacing:.02em;
+    opacity:0;
+    animation:rise 1.1s .3s forwards ease-out;
+  }
+  #hero .sub{
+    font-size:clamp(1rem,3.4vw,1.3rem);
+    color:var(--text-dim);
+    max-width:520px;
+    opacity:0;
+    animation:rise 1.1s .7s forwards ease-out;
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .candle-row{
+    display:flex; gap:14px; margin:36px 0 28px;
+    opacity:0;
+    animation:rise 1.1s 1s forwards ease-out;
+  }
+  .candle{
+    width:10px; height:44px;
+    background:linear-gradient(180deg, #e8d9b0, #cbb27a);
+    border-radius:3px;
+    position:relative;
+  }
+  .candle::after{
+    content:'';
+    position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+    width:8px; height:16px;
+    background:radial-gradient(circle, #ffdd88, var(--gold) 70%, transparent);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:flicker 1.4s ease-in-out infinite alternate;
+  }
+  .candle:nth-child(2)::after{animation-delay:.2s;}
+  .candle:nth-child(3)::after{animation-delay:.4s;}
+  .candle:nth-child(4)::after{animation-delay:.1s;}
+  .candle:nth-child(5)::after{animation-delay:.3s;}
+  .candle:nth-child(6)::after{animation-delay:.5s;}
+  @keyframes flicker{
+    from{opacity:.75; transform:translateX(-50%) scale(1);}
+    to{opacity:1; transform:translateX(-50%) scale(1.15) rotate(3deg);}
+  }
+  .scroll-hint{
+    margin-top:10px;
+    font-size:.75rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0;
+    animation:rise 1.1s 1.4s forwards ease-out, bob 2s 2.5s infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);}
+  }
+
+  /* PANELS */
+  .game-panel{
+    width:100%; max-width:520px;
+    background:var(--panel);
+    border:1px solid rgba(212,175,55,0.25);
+    border-radius:18px;
+    padding:32px 22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+  }
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--rage-bright);
+    margin-bottom:8px;
+    font-weight:700;
+  }
+  h2.display{
+    font-size:clamp(1.5rem,5vw,2.1rem);
+    color:var(--gold-bright);
+    margin:0 0 6px;
+  }
+  .desc{
+    color:var(--text-dim);
+    font-size:.95rem;
+    margin-bottom:26px;
+    line-height:1.5;
+  }
+  .taunt{
+    min-height:1.4em;
+    font-size:.95rem;
+    color:var(--rage-bright);
+    font-weight:600;
+    margin-top:16px;
+    transition:opacity .2s;
+  }
+
+  /* GAME 1: rigged balloon */
+  #balloon-zone{
+    position:relative;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  #balloon{
+    width:90px; height:110px;
+    background:radial-gradient(circle at 35% 30%, #ff6b8a, var(--rage) 75%);
+    border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+    position:relative;
+    cursor:pointer;
+    transition:transform .12s;
+    box-shadow:0 10px 30px rgba(200,30,58,0.4);
+    user-select:none;
+  }
+  #balloon::after{
+    content:'';
+    position:absolute; bottom:-18px; left:50%; transform:translateX(-50%);
+    width:2px; height:18px; background:var(--text-dim);
+  }
+  #balloon.pop{ animation:none; opacity:0; transform:scale(1.6); transition:all .15s; }
+  .btn{
+    margin-top:22px;
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:#1a1206;
+    border:none;
+    padding:12px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    font-family:'Space Grotesk';
+    letter-spacing:.02em;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn:hover{box-shadow:0 6px 20px rgba(212,175,55,.4);}
+  #balloon-tries{
+    font-size:.8rem;
+    color:var(--text-dim);
+    margin-top:10px;
+  }
+
+  /* GAME 2: roast quiz */
+  .quiz-options{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .quiz-opt{
+    background:var(--panel2);
+    border:1px solid rgba(212,175,55,0.2);
+    color:var(--text);
+    padding:12px 16px;
+    border-radius:10px;
+    font-family:'Space Grotesk';
+    font-size:.92rem;
+    cursor:pointer;
+    text-align:left;
+    transition:border-color .15s, background .15s;
+  }
+  .quiz-opt:hover{border-color:var(--gold);}
+  .quiz-opt.roasted{
+    background:rgba(200,30,58,0.18);
+    border-color:var(--rage);
+  }
+  #quiz-progress{
+    font-size:.75rem;
+    color:var(--text-dim);
+    margin-bottom:16px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+  }
+
+  /* GAME 3: chase candle */
+  #chase-zone{
+    position:relative;
+    height:240px;
+    background:radial-gradient(circle at 50% 50%, rgba(212,175,55,0.06), transparent 70%);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  #chase-candle{
+    position:absolute;
+    width:46px; height:46px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffdd88, var(--gold) 70%);
+    box-shadow:0 0 20px rgba(212,175,55,.6);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+    cursor:pointer;
+    transition:top .25s ease, left .25s ease;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    user-select:none;
+  }
+  #chase-count{
+    font-size:.8rem;
+    color:var(--text-dim);
+    margin-top:10px;
+  }
+
+  /* fake glitch popup */
+  .fake-popup{
+    position:fixed;
+    z-index:2000;
+    background:#e8e8e8;
+    color:#111;
+    border:1px solid #999;
+    border-radius:6px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+    width:260px;
+    font-family:'Space Grotesk';
+    overflow:hidden;
+    animation:pop-in .25s ease-out;
+  }
+  @keyframes pop-in{ from{opacity:0; transform:scale(.85);} to{opacity:1; transform:scale(1);} }
+  .fake-popup .titlebar{
+    background:linear-gradient(180deg,#555,#333);
+    color:#eee;
+    font-size:.75rem;
+    padding:6px 10px;
+    display:flex; justify-content:space-between;
+  }
+  .fake-popup .body{ padding:14px; font-size:.85rem; line-height:1.4;}
+  .fake-popup .ok-btn{
+    margin:0 14px 14px; padding:6px 14px;
+    background:#ddd; border:1px solid #999; border-radius:4px;
+    font-size:.8rem; cursor:pointer; float:right;
+  }
+
+  /* FINALE */
+  #finale{
+    display:none;
+  }
+  #finale.show{ display:flex; }
+  #finale h2{
+    font-size:clamp(1.8rem,7vw,3rem);
+    color:var(--gold-bright);
+    margin-bottom:14px;
+  }
+  #finale p{
+    max-width:480px;
+    color:var(--text);
+    font-size:1.05rem;
+    line-height:1.7;
+    margin-bottom:8px;
+  }
+  #finale .fine-print{
+    color:var(--text-dim);
+    font-size:.85rem;
+    margin-top:24px;
+  }
+  .crack-overlay{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1500;
+    opacity:0;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-20px;
+    width:8px; height:14px;
+    z-index:1600;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(540deg); opacity:.3; }
+  }
+
+  ::selection{ background:var(--gold); color:#1a1206; }
+
+  /* escalation additions */
+  body.shake{ animation:screen-shake .4s; }
+  @keyframes screen-shake{
+    0%,100%{transform:translate(0,0);}
+    20%{transform:translate(-6px,3px);}
+    40%{transform:translate(5px,-4px);}
+    60%{transform:translate(-4px,-2px);}
+    80%{transform:translate(6px,2px);}
+  }
+  .fake-loading{
+    position:fixed; inset:0; z-index:3000;
+    background:rgba(10,10,13,0.96);
+    display:none;
+    flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:16px;
+  }
+  .fake-loading.show{ display:flex; }
+  .fake-loading .bar-track{
+    width:70vw; max-width:320px; height:10px;
+    background:var(--panel2);
+    border:1px solid rgba(212,175,55,.3);
+    border-radius:999px; overflow:hidden;
+  }
+  .fake-loading .bar-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--gold), var(--gold-bright));
+    transition:width linear;
+  }
+  .fake-loading .bar-msg{
+    font-size:.85rem; color:var(--text-dim); letter-spacing:.08em; text-transform:uppercase;
+  }
+  .jumpscare-btn{
+    transition:transform .12s ease-out;
+  }
+  #chase-candle.fleeing{ transition:top .12s linear, left .12s linear; }
+
+  /* memories page */
+  #memories{ display:none; }
+  #memories.show{ display:flex; }
+  #memory-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:14px;
+    margin-top:6px;
+  }
+  .memory-card{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .memory-photo{
+    aspect-ratio:1/1;
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+    background:var(--panel2);
+    border:1px dashed rgba(212,175,55,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .memory-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .placeholder-label{
+    font-size:.7rem;
+    color:var(--text-dim);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    text-align:center;
+    padding:0 8px;
+  }
+  .memory-caption{
+    font-size:.78rem;
+    color:var(--text-dim);
+    text-align:center;
+    line-height:1.4;
+  }
+  @media (min-width:480px){
+    #memory-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* book-page memories */
+  #memory-pager{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:6px;
+  }
+  #memory-pages{
+    position:relative;
+    width:100%;
+    max-width:320px;
+    min-height:380px;
+  }
+  .memory-page{
+    display:none;
+    animation:page-in .4s ease-out;
+  }
+  .memory-page.active{ display:block; }
+  @keyframes page-in{
+    from{ opacity:0; transform:translateX(16px) rotateY(-6deg); }
+    to{ opacity:1; transform:translateX(0) rotateY(0); }
+  }
+  .memory-page .memory-card{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .memory-page .memory-photo{
+    aspect-ratio:4/5;
+    border-radius:14px;
+  }
+  .memory-page .memory-caption{
+    font-size:.9rem;
+    line-height:1.5;
+  }
+  #memory-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin-top:22px;
+  }
+  #memory-nav .nav-btn{
+    padding:10px 20px;
+    font-size:.85rem;
+  }
+  #memory-nav .nav-btn:disabled{
+    opacity:.35;
+    cursor:default;
+    pointer-events:none;
+  }
+  #mem-page-indicator{
+    font-size:.78rem;
+    color:var(--text-dim);
+    letter-spacing:.08em;
+    min-width:48px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div id="rage-wrap">
+  <div id="rage-dial">
+    <div id="rage-fill"></div>
+    <div id="rage-pct">0%</div>
+  </div>
+  <div id="rage-label">Rage-o-meter</div>
+</div>
+
+<section id="hero">
+  <div class="eyebrow display" style="opacity:0; animation: rise 1.1s .1s forwards ease-out; color:var(--gold);">— an experience, unfortunately, for —</div>
+  <h1 class="display">GHOFRANE TURNS 16</h1>
+  <div class="sub">against my better judgement, I built you a website. it comes with three (3) trials, and they will not go easy on you. survive them and something nice happens. probably.</div>
+  <div class="candle-row">
+    <div class="candle"></div><div class="candle"></div><div class="candle"></div>
+    <div class="candle"></div><div class="candle"></div><div class="candle"></div>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<div class="fake-loading" id="fake-loading">
+  <div class="bar-msg" id="fake-loading-msg">calculating patience level...</div>
+  <div class="bar-track"><div class="bar-fill" id="fake-loading-fill"></div></div>
+</div>
+
+<section id="game1">
+  <div class="game-panel">
+    <div class="eyebrow">Trial I — Patience</div>
+    <h2 class="display">Pop the Balloon</h2>
+    <div class="desc">One tap. That's all it takes. Unless it isn't.</div>
+    <div id="balloon-zone">
+      <div id="balloon"></div>
+    </div>
+    <div id="balloon-tries">attempts: 0</div>
+    <div class="taunt" id="balloon-taunt"></div>
+  </div>
+</section>
+
+<section id="game2">
+  <div class="game-panel">
+    <div class="eyebrow">Trial II — Wisdom</div>
+    <h2 class="display">The Quiz</h2>
+    <div id="quiz-progress">question 1 of 3</div>
+    <div id="quiz-question" class="desc"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="taunt" id="quiz-taunt"></div>
+  </div>
+</section>
+
+<section id="game3">
+  <div class="game-panel">
+    <div class="eyebrow">Trial III — Willpower</div>
+    <h2 class="display">Catch the Candle</h2>
+    <div class="desc">Blow it out. It does not want to be blown out.</div>
+    <div id="chase-zone">
+      <div id="chase-candle">🕯️</div>
+    </div>
+    <div id="chase-count">catches: 0 / 5</div>
+    <div class="taunt" id="chase-taunt"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     YOUR OWN SECTION — write whatever you want here.
+     This is a blank canvas: add text, more <div>s, images,
+     anything. It already inherits the site's dark/gold styling
+     via the .game-panel wrapper below (or delete that div if you
+     want a totally freeform layout instead).
+     ============================================================ -->
+<section id="custom-section">
+  <div class="game-panel" style="max-width:560px;">
+    <h2 class="display"">some stuff i wanted to say (ask)</h2>
+    <p>hey ghofrane guess what......HAPPY BIRTHDAY!! HAHA! oh wait who the hell am i to say these stuff. because we're not what we used be lmao</p>
+    <p>you might be happy with your new "best friend", and yeah i see you did a great work by replacing me, because what can i do?</p>
+    <p>i can't do anything rather than listening to your problems, giving you a birthday gift through screen which you dont even give fuk about. and i dont know</p>
+    <p>and whats wrong with saad? i think that guy hates me so much ✌️😂</p>
+    <p>sorry for bothering you with my weird ass birthday gift that took 2 months to build ✌️😭</p>
+    <p>if you have any questions you can ask me on my dms</p>
+    <p>im either angry or happy i dont know i cant read my mood</p>
+  </div>
+</section>
+
+<section id="finale">
+  <div class="game-panel" style="max-width:560px; border-color:var(--gold);">
+    <div class="eyebrow" style="color:var(--gold-bright);">the rage-o-meter has shattered</div>
+    <h2 class="display">okay. real talk.</h2>
+    <p>You survived all three trials, which honestly tracks — you've been putting up with me for way longer than that. Happy 16th, Ghofrane. I'm genuinely so glad I get to be annoying at you just through a screen.</p>
+    <p>Here's to being loud, being dramatic, being 16, and being exactly the kind of friend I'd choose again every time maybe i dont know.</p>
+    <div class="fine-print">— built by me Romakanta, with love and an unreasonable amount of CSS 🎂</div>
